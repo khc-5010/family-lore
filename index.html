@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Family lore preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;650&family=Kalam:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and personal; a gift being planned between siblings
+   IDEA a family recipe box: every question is a ruled index card waiting for an answer
+   PICTURE fanned index cards, the top one half answered in handwriting, with a talk button
+   COLOUR cranberry band, white card stock, index-card blue rules and the red top line
+   TYPE Fraunces display + Figtree text, Kalam for handwriting
+   LAYOUT laptop: title and note over a card scene beside four steps; phone: title, cards, steps, deck */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15131a);--ink:light-dark(#1d1a22,#f2eef3);--soft:light-dark(#5d5866,#b7b0bb);--band:light-dark(#8e1b31,#5a1020);--bandink:#fff;--card:light-dark(#ffffff,#221f28);--rule:light-dark(#b9cde4,#34455c);--top:light-dark(#d2414f,#e0606d);--blue:light-dark(#2f6aa8,#8fb6e3);--pale:light-dark(#f4f1ee,#1d1a22);--line:light-dark(#e2dcd8,#35303b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:8px}
+h3{font-size:21px;font-weight:500}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:var(--bandink)}
+.hero p{color:#fbe9ec;font-size:17px}
+.hero .note{margin-top:14px}
+.scene{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:28px}
+.fig{position:relative;min-height:330px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:14px 16px}
+.steps b{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;color:#fff}
+.steps span{color:#fbe9ec}
+.bar{position:sticky;top:0;z-index:5;background:var(--pale);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.bar label{font-weight:650}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{width:100%;resize:vertical;min-height:88px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{min-height:44px;border-radius:8px;padding:8px 16px;border:1px solid var(--band);background:var(--band);color:#fff;font-weight:650;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+button:hover{filter:brightness(1.08)}
+.status{color:var(--soft);font-size:14px;flex:1 1 220px}
+.decide{display:grid;gap:0;border-top:1px solid var(--line);margin-top:16px}
+.decide>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.decide b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px}
+.decide em{font-style:normal;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.panel{background:var(--pale);border:1px solid var(--line);border-radius:12px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.row select{flex:1 1 160px}
+.theme{margin-top:34px}
+.theme>p{color:var(--soft)}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:12px}
+.card{background:var(--card) repeating-linear-gradient(var(--card) 0 27px,var(--rule) 27px 28px);background-position:0 44px;background-size:100% 100%;border:1px solid var(--line);border-top:3px solid var(--top);border-radius:4px;padding:12px 14px 10px;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 8%,transparent);display:flex;flex-direction:column;gap:10px}
+.card .q{font-size:17px;line-height:28px;margin:0;flex:1}
+.card.added .q{font-family:Kalam,cursive;font-size:19px}
+.card.cut{opacity:.55}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--soft);background:var(--card);margin:0 -4px;padding:2px 4px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:1px 9px;white-space:nowrap}
+.acts{display:flex;gap:6px;margin-left:auto}
+.acts button{min-height:36px;padding:4px 10px;font-size:14px;background:transparent;color:var(--ink);border-color:var(--line)}
+.acts button[aria-pressed=true].k{background:var(--blue);border-color:var(--blue);color:#fff}
+.acts button[aria-pressed=true].c{background:var(--top);border-color:var(--top);color:#fff}
+.who{font-size:13px;color:var(--soft);background:var(--card)}
+.time{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:0}
+.time li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.time time{font-family:Fraunces,Georgia,serif;font-size:19px;white-space:nowrap;color:var(--band)}
+:root:not([data-theme=light]) .time time{color:light-dark(var(--band),#f08a97)}
+.notes{display:grid;gap:10px;margin-top:12px}
+.notes div{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--top);border-radius:6px;padding:10px 12px}
+.notes small{color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+#copied{display:none;width:100%;margin-top:10px;min-height:140px}
+@media(max-width:760px){.scene,.two,.decide>div{grid-template-columns:minmax(0,1fr)}.decide>div{gap:4px}.fig{min-height:280px}}
+@media(max-width:600px){.time li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:rotate(-.6deg) translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="hero band">
+ <div class="wrap">
+  <h1>The family lore project</h1>
+  <p class="note">This is the idea for Mom and Dad's Christmas: a private website that asks them about their lives, one question at a time, and keeps every answer. Here's what I have so far. Mark the questions you'd keep or cut, add your own, and leave notes on anything below.</p>
+  <div class="scene">
+   <div class="fig" aria-hidden="true"><svg id="cards" viewBox="0 0 520 360" preserveAspectRatio="xMidYMid meet"></svg></div>
+   <ol class="steps">
+    <li><b>Christmas morning</b><span>They open a card with a code on it and the first question printed inside.</span></li>
+    <li><b>One question a week</b><span>Each gets their own private link. They can talk their answer or type it.</span></li>
+    <li><b>Answers pile up</b><span>We can read and listen along. Their voices are kept, not just the words.</span></li>
+    <li><b>Next Christmas</b><span>The answers become a printed book for the whole family.</span></li>
+   </ol>
+  </div>
+ </div>
+</header>
+
+<div class="bar"><div class="wrap">
+ <label for="who">You are</label>
+ <input id="who" placeholder="Your name" autocomplete="given-name" style="flex:0 1 200px">
+ <span class="status" id="status">What you add stays on this device until you send it.</span>
+ <button id="copy" type="button">Send to Kyle</button>
+ <textarea id="copied" readonly aria-label="Your additions as text"></textarea>
+</div></div>
+
+<main>
+ <section class="band"><div class="wrap two">
+  <div>
+   <h2>Five things to decide together</h2>
+   <p>My lean is next to each one. Disagree freely in the notes.</p>
+   <div class="decide">
+    <div><b>How often</b><em>One new question a week, so it never feels like homework. They can also browse ahead.</em></div>
+    <div><b>Talk or type</b><em>Both, with talking first. A tap-to-record button, and the words get written out for them.</em></div>
+    <div><b>Mom and Dad apart or together</b><em>Each gets their own link, plus a few questions they answer as a pair.</em></div>
+    <div><b>Who reads along</b><em>Just us two, and anyone they choose to add. Nothing public.</em></div>
+    <div><b>What it's called</b><em>"Family lore" is a working name. Open to better ones.</em></div>
+   </div>
+  </div>
+  <div class="panel">
+   <h3>Add a question</h3>
+   <form id="addq">
+    <label for="newq" style="display:block;margin:10px 0 6px">What should we ask them?</label>
+    <textarea id="newq" required placeholder="What was the first car you owned, and what happened to it?"></textarea>
+    <div class="row">
+     <select id="newtheme" aria-label="Theme"></select>
+     <select id="newfor" aria-label="Who answers">
+      <option value="each">Each answers</option>
+      <option value="together">Together</option>
+      <option value="mom">Mom only</option>
+      <option value="dad">Dad only</option>
+     </select>
+     <button type="submit">Add card</button>
+    </div>
+   </form>
+   <h3 style="margin-top:22px">Leave a note</h3>
+   <form id="addn">
+    <label for="newn" style="display:block;margin:10px 0 6px">Anything about the plan, the look, a name, a memory to ask about</label>
+    <textarea id="newn" required></textarea>
+    <div class="row"><button type="submit">Save note</button></div>
+   </form>
+   <div class="notes" id="notes"></div>
+  </div>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The question deck</h2>
+  <p>Thirty-one starters in six themes. These are drafts, so rewrite anything that doesn't sound like us.</p>
+  <div id="deck"></div>
+ </div></section>
+
+ <section class="band" style="background:var(--pale)"><div class="wrap">
+  <h2>Timeline</h2>
+  <ol class="time">
+   <li><time datetime="2026-12-18">Dec 18</time><span>Your keeps, cuts and new questions in, if you can.</span></li>
+   <li><time datetime="2026-12-22">Dec 22</time><span>The real site is built and tested with a practice answer or two.</span></li>
+   <li><time datetime="2026-12-24">Dec 24</time><span>Card printed with the code and the first question.</span></li>
+   <li><time datetime="2026-12-25">Dec 25</time><span>They open it.</span></li>
+   <li><time datetime="2027-12-25">Christmas 2027</time><span>The book.</span></li>
+  </ol>
+ </div></section>
+</main>
+<footer class="band"><div class="wrap">Your keeps, cuts, questions and notes are saved in this browser, so you can come back and keep going. When you're done, tap Send to Kyle at the top to text or email him the list.</div></footer>
+
+<script>
+{
+const THEMES=[
+ {k:'growing',n:'Growing up',b:'The houses, people and Saturdays that made them.'},
+ {k:'becoming',n:'Becoming themselves',b:'First jobs, first apartments, the years before us.'},
+ {k:'two',n:'The two of them',b:'How it started and what they got through.'},
+ {k:'us',n:'Raising us',b:'The stories about us we only half know.'},
+ {k:'roots',n:'Family roots',b:'Grandparents, recipes, sayings and where we come from.'},
+ {k:'never',n:"Things we never asked",b:'The questions that are easy to put off.'}
+];
+const Q=[
+ ['growing','What did your house smell like when you were a kid?'],
+ ['growing','Who was the adult you trusted most growing up, and why?'],
+ ['growing','What got you in the most trouble?'],
+ ['growing','What did you want to be when you grew up?'],
+ ['growing','What was a normal Saturday like when you were ten?'],
+ ['growing','What was Christmas like in your house growing up?'],
+ ['becoming','What was your first job, and what did it pay?'],
+ ['becoming','What decision from your twenties would you make the same way again?'],
+ ['becoming','Who was your best friend at 18, and what happened to them?'],
+ ['becoming','What were you good at that we never got to see?'],
+ ['becoming','When did you first feel like a grown-up?'],
+ ['two','How did you meet? Each of you tell it your own way.','each'],
+ ['two','What was your first impression of each other?','together'],
+ ['two','What was your first place together like?','together'],
+ ['two','What is the hardest thing you got through together?'],
+ ['two','What trip do you still talk about?','together'],
+ ['us','What do you remember about the day each of us was born?'],
+ ['us',"What's a story about us as kids that we don't know?"],
+ ['us','What did you worry about most when we were little?'],
+ ['us',"What's something you did as a parent that you're proud of?"],
+ ['us','What would you do differently?'],
+ ['roots','What do you remember about your grandparents?'],
+ ['roots','Where did our family come from, and how did they end up here?'],
+ ['roots','Is there a family recipe? Who made it, and when?'],
+ ['roots','What sayings or traditions came from your side of the family?'],
+ ['roots','Who in the family told the best stories?'],
+ ['never','What song takes you right back to a moment? Tell us the moment.'],
+ ['never',"What's something you changed your mind about?"],
+ ['never',"What are you proud of that has nothing to do with work or kids?"],
+ ['never','What do you hope we remember about you?'],
+ ['never',"What should we know that we don't?"]
+].map((r,i)=>({id:'q'+(i+1),t:r[0],q:r[1],w:r[2]||'each'}));
+const FOR={each:'Each answers',together:'Together',mom:'Mom only',dad:'Dad only'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keyOf=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'someone';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let db=null,mode='wait';
+let sugs=[],reacts=[];
+let local=store.get('lore-local',{sugs:[],reacts:{}});
+const who=$('#who');
+who.value=store.get('lore-who','');
+who.addEventListener('change',()=>{store.set('lore-who',who.value.trim());render()});
+$('#newtheme').innerHTML=THEMES.map(t=>`<option value="${t.k}">${esc(t.n)}</option>`).join('');
+
+function me(){return who.value.trim()}
+function needName(){if(me())return true;who.focus();setStatus('Add your name first so Kyle knows who added what.');return false}
+function setStatus(t){$('#status').textContent=t}
+
+function allSugs(){return mode==='db'?sugs:local.sugs}
+function allReacts(){
+ if(mode==='db')return reacts;
+ return Object.entries(local.reacts).map(([q,v])=>({q,who:me()||'You',v}));
+}
+
+function cardHTML(c,added){
+ const rs=allReacts().filter(r=>r.q===c.id);
+ const keep=rs.filter(r=>r.v==='keep').map(r=>r.who),cut=rs.filter(r=>r.v==='cut').map(r=>r.who);
+ const mine=(rs.find(r=>keyOf(r.who)===keyOf(me()||'You'))||{}).v;
+ const by=[keep.length?'Keep: '+keep.join(', '):'',cut.length?'Cut: '+cut.join(', '):''].filter(Boolean).join(' · ');
+ return `<article class="card${added?' added':''}${cut.length&&!keep.length?' cut':''}">
+  <p class="q">${esc(c.q)}</p>
+  <div class="meta"><span class="tag">${esc(FOR[c.w]||FOR.each)}</span>${added?`<span>Added by ${esc(c.by)}</span>`:''}
+   <span class="acts"><button type="button" class="k" data-q="${esc(c.id)}" data-v="keep" aria-pressed="${mine==='keep'}">Keep</button><button type="button" class="c" data-q="${esc(c.id)}" data-v="cut" aria-pressed="${mine==='cut'}">Cut</button></span></div>
+  ${by?`<div class="who">${esc(by)}</div>`:''}
+ </article>`;
+}
+
+function render(){
+ const S=allSugs();
+ const qs=S.filter(s=>s.kind==='q');
+ $('#deck').innerHTML=THEMES.map(t=>{
+  const base=Q.filter(q=>q.t===t.k),extra=qs.filter(s=>s.theme===t.k).map(s=>({id:'s-'+s.id,q:s.text,w:s.w,by:s.by}));
+  return `<section class="theme"><h3>${esc(t.n)}</h3><p>${esc(t.b)}</p><div class="deck">${base.map(c=>cardHTML(c,false)).join('')}${extra.map(c=>cardHTML(c,true)).join('')}</div></section>`;
+ }).join('');
+ const ns=S.filter(s=>s.kind==='note');
+ $('#notes').innerHTML=ns.map(n=>`<div>${esc(n.text)}<br><small>${esc(n.by)}</small></div>`).join('');
+}
+
+$('#deck').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-q]');if(!b||!needName())return;
+ const q=b.dataset.q,v=b.dataset.v,on=b.getAttribute('aria-pressed')!=='true';
+ if(mode==='db'){
+  const ref=db.collection('reactions').doc(q+'__'+keyOf(me()));
+  (on?ref.set({q,who:me(),v}):ref.delete()).catch(()=>setStatus('That did not save. Try again in a moment.'));
+ }else{
+  if(on)local.reacts[q]=v;else delete local.reacts[q];
+  store.set('lore-local',local);render();
+ }
+});
+
+function addSug(rec,form){
+ if(!needName())return;
+ rec.by=me();rec.at=new Date().toLocaleString();
+ const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ if(mode==='db'){
+  db.collection('suggestions').doc(id).set(rec).then(()=>form.reset()).catch(()=>setStatus('That did not save. Try again in a moment.'));
+ }else{
+  local.sugs.push(Object.assign({id},rec));store.set('lore-local',local);form.reset();render();
+ }
+}
+$('#addq').addEventListener('submit',e=>{e.preventDefault();const t=$('#newq').value.trim();if(t)addSug({kind:'q',text:t,theme:$('#newtheme').value,w:$('#newfor').value},e.target)});
+$('#addn').addEventListener('submit',e=>{e.preventDefault();const t=$('#newn').value.trim();if(t)addSug({kind:'note',text:t},e.target)});
+
+$('#copy').addEventListener('click',()=>{
+ const name=keyOf(me()||'You');
+ const mine=allSugs().filter(s=>mode!=='db'||keyOf(s.by)===name);
+ const rs=allReacts().filter(r=>mode!=='db'||keyOf(r.who)===name);
+ const qtext=id=>{const b=Q.find(q=>q.id===id);if(b)return b.q;const s=allSugs().find(x=>'s-'+x.id===id);return s?s.text:id};
+ const lines=['Family lore additions from '+(me()||'me'),''];
+ const add=mine.filter(s=>s.kind==='q');if(add.length){lines.push('New questions:');add.forEach(s=>lines.push('- '+s.text+' ('+(THEMES.find(t=>t.k===s.theme)||{n:''}).n+', '+(FOR[s.w]||'')+')'));lines.push('')}
+ const k=rs.filter(r=>r.v==='keep'),c=rs.filter(r=>r.v==='cut');
+ if(k.length){lines.push('Keep:');k.forEach(r=>lines.push('- '+qtext(r.q)));lines.push('')}
+ if(c.length){lines.push('Cut:');c.forEach(r=>lines.push('- '+qtext(r.q)));lines.push('')}
+ const n=mine.filter(s=>s.kind==='note');if(n.length){lines.push('Notes:');n.forEach(s=>lines.push('- '+s.text))}
+ const text=lines.join('\n');
+ const box=$('#copied');box.value=text;
+ const show=()=>{box.style.display='block';box.select();setStatus('Copy this list and text or email it to Kyle.')};
+ const copy=()=>{try{navigator.clipboard.writeText(text).then(()=>{$('#copy').textContent='Copied';setStatus('Copied. Paste it into a text or email to Kyle.');setTimeout(()=>$('#copy').textContent='Send to Kyle',2500)},show)}catch(e){show()}};
+ if(navigator.share){navigator.share({title:'Family lore additions',text}).catch(err=>{if(!err||err.name!=='AbortError')copy()})}else copy();
+});
+
+function drawCards(){
+ const s=$('#cards');
+ const card=(x,y,r,body)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="4" y="8" width="330" height="210" rx="4" fill="rgba(0,0,0,.22)"/><rect width="330" height="210" rx="4" fill="#fff"/><line x1="0" y1="40" x2="330" y2="40" stroke="#d2414f" stroke-width="2"/>${[68,96,124,152,180].map(l=>`<line x1="0" y1="${l}" x2="330" y2="${l}" stroke="#b9cde4"/>`).join('')}${body}</g>`;
+ s.innerHTML=
+  card(178,6,8,'<text x="18" y="28" font-family="Figtree,sans-serif" font-size="15" fill="#5d5866">Is there a family recipe?</text>')+
+  card(92,52,-6,'<text x="18" y="28" font-family="Figtree,sans-serif" font-size="15" fill="#5d5866">What did you want to be?</text>')+
+  card(48,128,1.5,'<text x="18" y="28" font-family="Fraunces,Georgia,serif" font-size="17" fill="#1d1a22">How did you meet? Tell it your way.</text><text x="18" y="91" font-family="Kalam,cursive" font-size="19" fill="#2f6aa8">It was a friend’s party, and I almost</text><text x="18" y="119" font-family="Kalam,cursive" font-size="19" fill="#2f6aa8">didn’t go. Your father was wearing</text><circle cx="294" cy="176" r="22" fill="#8e1b31"/><rect x="288" y="163" width="12" height="18" rx="6" fill="#fff"/><path d="M283 176a11 11 0 0 0 22 0M294 187v6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>');
+}
+drawCards();
+render();
+
+mode='local';render();
+}
+</script>
+</body>
+</html>
