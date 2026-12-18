@@ -61,6 +61,8 @@ button:hover{filter:brightness(1.08)}
 .card{background:var(--card) repeating-linear-gradient(var(--card) 0 27px,var(--rule) 27px 28px);background-position:0 44px;background-size:100% 100%;border:1px solid var(--line);border-top:3px solid var(--top);border-radius:4px;padding:12px 14px 10px;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 8%,transparent);display:flex;flex-direction:column;gap:10px}
 .card .q{font-size:17px;line-height:28px;margin:0;flex:1}
 .card.added .q{font-family:Kalam,cursive;font-size:19px}
+.card .nudge{margin:0 -4px;padding:4px;font-size:14px;line-height:1.45;color:var(--soft);background:var(--card);max-width:none}
+.card .nudge b{font-weight:650}
 .card.cut{opacity:.55}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--soft);background:var(--card);margin:0 -4px;padding:2px 4px}
 .tag{border:1px solid var(--line);border-radius:99px;padding:1px 9px;white-space:nowrap}
@@ -149,7 +151,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
  <section class="band" style="padding-top:0"><div class="wrap">
   <h2>The question deck</h2>
-  <p>Thirty-one starters in six themes. These are drafts, so rewrite anything that doesn't sound like us.</p>
+  <p>Fifty-seven questions in seven themes: Kyle's starters and Heidi's additions, merged and proofread. Longer questions keep their extra parts as "If you get stuck" prompts. These are still drafts, so keep, cut or rewrite anything.</p>
   <div id="deck"></div>
  </div></section>
 
@@ -174,41 +176,70 @@ const THEMES=[
  {k:'two',n:'The two of them',b:'How it started and what they got through.'},
  {k:'us',n:'Raising us',b:'The stories about us we only half know.'},
  {k:'roots',n:'Family roots',b:'Grandparents, recipes, sayings and where we come from.'},
+ {k:'faith',n:'Faith and big questions',b:'God, what comes after, and the things nobody can explain.'},
  {k:'never',n:"Things we never asked",b:'The questions that are easy to put off.'}
 ];
+/* id, theme, question, who answers, "if you get stuck" nudge, who it came from.
+   q1 to q31 are Kyle's originals and keep their ids so earlier keeps and cuts still line up. */
 const Q=[
- ['growing','What did your house smell like when you were a kid?'],
- ['growing','Who was the adult you trusted most growing up, and why?'],
- ['growing','What got you in the most trouble?'],
- ['growing','What did you want to be when you grew up?'],
- ['growing','What was a normal Saturday like when you were ten?'],
- ['growing','What was Christmas like in your house growing up?'],
- ['becoming','What was your first job, and what did it pay?'],
- ['becoming','What decision from your twenties would you make the same way again?'],
- ['becoming','Who was your best friend at 18, and what happened to them?'],
- ['becoming','What were you good at that we never got to see?'],
- ['becoming','When did you first feel like a grown-up?'],
- ['two','How did you meet? Each of you tell it your own way.','each'],
- ['two','What was your first impression of each other?','together'],
- ['two','What was your first place together like?','together'],
- ['two','What is the hardest thing you got through together?'],
- ['two','What trip do you still talk about?','together'],
- ['us','What do you remember about the day each of us was born?'],
- ['us',"What's a story about us as kids that we don't know?"],
- ['us','What did you worry about most when we were little?'],
- ['us',"What's something you did as a parent that you're proud of?"],
- ['us','What would you do differently?'],
- ['roots','What do you remember about your grandparents?'],
- ['roots','Where did our family come from, and how did they end up here?'],
- ['roots','Is there a family recipe? Who made it, and when?'],
- ['roots','What sayings or traditions came from your side of the family?'],
- ['roots','Who in the family told the best stories?'],
- ['never','What song takes you right back to a moment? Tell us the moment.'],
- ['never',"What's something you changed your mind about?"],
- ['never',"What are you proud of that has nothing to do with work or kids?"],
- ['never','What do you hope we remember about you?'],
- ['never',"What should we know that we don't?"]
-].map((r,i)=>({id:'q'+(i+1),t:r[0],q:r[1],w:r[2]||'each'}));
+ ['q1','growing','Walk us through the house you grew up in.','each','Which room did everyone end up in? What did it sound like, or smell like, when you came in the door?','Kyle, reworded'],
+ ['q2','growing','Who was the adult you trusted most growing up, and why?'],
+ ['q3','growing','What got you in the most trouble?'],
+ ['q4','growing','What did you want to be when you grew up?'],
+ ['q5','growing','What was free time like when you were a kid?','each','What was a normal Saturday like when you were ten? What toys did you treasure, and how did you play with them? Who did you play with? Was it more about things or imagination?','Kyle and Heidi'],
+ ['q6','growing','What was Christmas like in your house growing up?'],
+ ['h1','growing','Tell us about your dad. And your mom.','each','Were you and your brothers and sisters close?','Heidi'],
+ ['h2','growing','Have you ever had a real bond with an animal?','each','A pet growing up, or one since?','Heidi'],
+ ['h3','growing','How has technology changed since you were a child?','each','','Heidi'],
+ ['q7','becoming','What was your first job, and what did it pay?'],
+ ['q8','becoming','What decision from your twenties would you make the same way again?'],
+ ['q9','becoming','Who was your best friend at 18, and what happened to them?'],
+ ['q10','becoming','What were you good at that we never got to see?'],
+ ['q11','becoming','When did you first feel like a grown-up?'],
+ ['h4','becoming','Tell us about college.','dad','What years were you there? Did you like what you majored in? Was there a professor who inspired you, and how?','Heidi'],
+ ['h5','becoming','What lessons from your working years still hold true today?','each','','Heidi'],
+ ['h6','becoming','What has retirement taught you about yourselves that surprised you?','together','Would you do anything differently?','Heidi'],
+ ['h7','becoming','What subjects really spark your interest when you learn about them?','each','How has that changed over the years?','Heidi'],
+ ['h8','becoming','How important has community been in your life?','each',"Think of a time when you had a lot of it and a time when you didn't. What did each do to you? Were some groups better for you than others?",'Heidi'],
+ ['q12','two','How did you meet? Each of you tell it your own way.'],
+ ['q13','two','What was your first impression of each other?','together'],
+ ['q14','two','What was your first place together like?','together'],
+ ['q15','two','What is the hardest thing you got through together?'],
+ ['q16','two','What trip do you still talk about?','together'],
+ ['h9','two','Get out your wedding album and go through it together. What do you remember that made the day special?','together','','Heidi'],
+ ['h10','two','What are your five to ten best pieces of advice for making a marriage last 53 years?','each','','Heidi'],
+ ['h11','two','Did you always know you wanted to have children?','together','','Heidi'],
+ ['q17','us','What do you remember about the day each of us was born?'],
+ ['q18','us',"What's a story about us as kids that we don't know?"],
+ ['q19','us','What did you worry about most when we were little?'],
+ ['q20','us',"What's something you did as a parent that you're proud of?"],
+ ['q21','us','What would you do differently?'],
+ ['h12','us',"Have you learned anything from watching Kyle's and Heidi's lives?",'each','','Heidi'],
+ ['q22','roots','What do you remember about your grandparents?'],
+ ['q23','roots','Where did our family come from, and how did they end up here?'],
+ ['q24','roots','Is there a family recipe? Who made it, and when?'],
+ ['q25','roots','What sayings or traditions came from your side of the family?'],
+ ['q26','roots','Who in the family told the best stories?'],
+ ['h13','roots','What was it like when Kaylee was born? And Noah?','each','What are your favorite memories of each of them, and of the two of them together?','Heidi'],
+ ['h14','roots','Are there any home remedies you learned from your families?','each','A cure for a cold? A trick for the garden or the compost? What did they do back then that worked and that we never learned?','Heidi'],
+ ['h15','faith','Do you know God?','each','Has He ever spoken to you? What is your relationship with Him at this stage of your life?','Heidi'],
+ ['h16','faith','What do you think happens when we die?','each','Do you fear that moment?','Heidi'],
+ ['h17','faith',"Have you ever experienced something you couldn't explain?",'each',"A dream that came true later? A house with a strange energy? A ball of light over the lake at night? What's your best guess at what was really going on?",'Heidi'],
+ ['h18','faith','Do you have an inner voice?','each',"How does it reach you: a voice, a picture, just knowing? Has listening to it helped or hurt? Tell us about a time you listened and a time you didn't.",'Heidi'],
+ ['h19','faith','If reincarnation is real, who would you want to come back as?','each',"What might you learn in that life that wasn't open to you in this one?",'Heidi'],
+ ['h20','faith','What do you make of non-human intelligence?','each',"What part, if any, do you see it playing in people's futures? How does that square with what you believe spiritually?",'Heidi'],
+ ['q27','never','What song takes you right back to a moment? Tell us the moment.','each','What music do you feel deep in your soul? What makes you smile the second it comes on?','Kyle and Heidi'],
+ ['q28','never',"What's something you changed your mind about?"],
+ ['q29','never',"What are you proud of that has nothing to do with work or kids?"],
+ ['q30','never','What do you hope we remember about you?'],
+ ['q31','never',"What should we know that we don't?"],
+ ['h21','never','Do you have regrets?','each','What are they? Have you found grace for yourself in spite of them, or do you think you can?','Heidi'],
+ ['h22','never','What fills your heart with joy?','each','','Heidi'],
+ ['h23','never','What do you value most in life?','each','How did you come to see these as the most important things?','Heidi'],
+ ['h24','never','How has technology changed in the last 12 months, and how do you feel about it?','each','','Heidi'],
+ ['h25','never','What struggle has given you the most strength?','each','How did you get through it? What are you struggling with now?','Heidi'],
+ ['h26','never','What worries you the most?','each','How do you fight worry?','Heidi']
+].map(r=>({id:r[0],t:r[1],q:r[2],w:r[3]||'each',n:r[4]||'',from:r[5]||''}));
 const FOR={each:'Each answers',together:'Together',mom:'Mom only',dad:'Dad only'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -218,6 +249,12 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 let db=null,mode='wait';
 let sugs=[],reacts=[];
 let local=store.get('lore-local',{sugs:[],reacts:{}});
+/* Deck 2 folded everyone's added questions into the deck itself. Set the old local copies aside (kept, not deleted) so they don't show twice. */
+if(store.get('lore-deck',1)<2){
+ const old=local.sugs.filter(s=>s.kind==='q');
+ if(old.length){store.set('lore-archived',old);local.sugs=local.sugs.filter(s=>s.kind!=='q');Object.keys(local.reacts).forEach(k=>{if(k.indexOf('s-')===0)delete local.reacts[k]});store.set('lore-local',local)}
+ store.set('lore-deck',2);
+}
 const who=$('#who');
 who.value=store.get('lore-who','');
 who.addEventListener('change',()=>{store.set('lore-who',who.value.trim());render()});
@@ -240,7 +277,8 @@ function cardHTML(c,added){
  const by=[keep.length?'Keep: '+keep.join(', '):'',cut.length?'Cut: '+cut.join(', '):''].filter(Boolean).join(' · ');
  return `<article class="card${added?' added':''}${cut.length&&!keep.length?' cut':''}">
   <p class="q">${esc(c.q)}</p>
-  <div class="meta"><span class="tag">${esc(FOR[c.w]||FOR.each)}</span>${added?`<span>Added by ${esc(c.by)}</span>`:''}
+  ${c.n?`<p class="nudge"><b>If you get stuck:</b> ${esc(c.n)}</p>`:''}
+  <div class="meta"><span class="tag">${esc(FOR[c.w]||FOR.each)}</span>${added?`<span>Added by ${esc(c.by)}</span>`:''}${c.from?`<span>From ${esc(c.from)}</span>`:''}
    <span class="acts"><button type="button" class="k" data-q="${esc(c.id)}" data-v="keep" aria-pressed="${mine==='keep'}">Keep</button><button type="button" class="c" data-q="${esc(c.id)}" data-v="cut" aria-pressed="${mine==='cut'}">Cut</button></span></div>
   ${by?`<div class="who">${esc(by)}</div>`:''}
  </article>`;
